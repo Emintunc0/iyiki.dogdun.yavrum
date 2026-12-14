@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf2f4" />
+  <title>İyi ki Varsın, Yavrum | 29 Aralık 2026</title>
+
+  <!-- Google Fonts (Türkçe karakter destekli: latin-ext) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Lucide İkonları -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Konfeti Efekti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- iPhone HEIC Fotoğraf Desteği -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#fff9fa',
+              100: '#fdf2f4',
+              200: '#fce7f3',
+              300: '#fbcfe8',
+              400: '#f9a8d4',
+              500: '#f472b6',
+              600: '#db2777',
+              700: '#be185d',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#fffaf3',
+              200: '#fdf3e7',
+            },
+            roseink: '#4a2535',
+            rosemuted: '#8c5a6e',
+            rosegold: '#d49a89',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Nunito"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 12px 40px -10px rgba(219, 39, 119, 0.14)',
+            polaroid: '0 14px 32px -8px rgba(74, 37, 53, 0.16), 0 4px 10px -4px rgba(74, 37, 53, 0.08)',
+            glow: '0 0 45px rgba(244, 114, 182, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #fffaf6;
+      --pink-soft: #fdf2f4;
+      --pink-accent: #ec4899;
+      --rose-ink: #4a2535;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff9fa 0%, #fdf2f4 35%, #fffaf5 70%, #fce7f3 100%);
+      color: var(--rose-ink);
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Arka Plan Yüzen Kalpler ve Parıltılar */
+    .floating-hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(24px) rotate(18deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #f9a8d4 60%, transparent 100%);
+      animation: twinkle 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.7); }
+      50% { opacity: 0.9; transform: scale(1.35); }
+    }
+
+    /* Zarf Animasyonu */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      backface-visibility: hidden;
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Polaroid Kartlar */
+    .polaroid-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 20px 44px -10px rgba(190, 24, 93, 0.22);
+      z-index: 10;
+    }
+
+    /* Mum Alevi Animasyonu */
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flicker 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.06, 0.96) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.96, 1.05) rotate(-1deg); opacity: 0.9; }
+    }
+
+    .candle-blown .candle-flame {
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.4s ease;
+    }
+
+    /* Müzik Çalar Eşitleyici Çubukları */
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background-color: #db2777;
+      transition: height 0.2s ease;
+    }
+    .is-playing .eq-bar-1 { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+    .is-playing .eq-bar-2 { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; }
+    .is-playing .eq-bar-3 { animation: eqBounce 0.8s ease-in-out 0.3s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 5px; }
+      100% { height: 18px; }
+    }
+
+    /* Sayfa Kaydırma Görünürlük Efekti */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cam Efekti */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 207, 232, 0.65);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-300 selection:text-roseink">
+
+  <!-- Arka Plan Yüzen Kalpler & Parıltılar -->
+  <div id="floatingBg" class="floating-hearts-bg" aria-hidden="true"></div>
+
+  <!-- Üst Menü (Zarif, Tek Satır, Mobil Uyumlu) -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 px-4 pt-3">
+    <nav class="max-w-4xl mx-auto glass-card rounded-full px-4 sm:px-6 py-2.5 shadow-soft flex items-center justify-between gap-2">
+      <a href="#acilis" class="flex items-center gap-2 text-roseink font-serif font-semibold text-lg sm:text-xl tracking-wide shrink-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blush-200 text-blush-600">
+          <i data-lucide="heart" class="w-4 h-4 fill-blush-500"></i>
+        </span>
+        <span>Yavrum</span>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-rosemuted overflow-x-auto">
+        <a href="#mektup" class="hover:text-blush-600 transition-colors whitespace-nowrap">Mektubun</a>
+        <a href="#galeri" class="hover:text-blush-600 transition-colors whitespace-nowrap">Anılarımız</a>
+        <a href="#geri-sayim" class="hover:text-blush-600 transition-colors whitespace-nowrap">Geri Sayım</a>
+        <a href="#surpriz" class="px-3 py-1 rounded-full bg-blush-200/80 text-blush-700 hover:bg-blush-300 transition-colors whitespace-nowrap">Sürpriz</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Yüzen Müzik Çalar (Sağ Alt) -->
+  <div id="musicPlayerWidget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+    <div class="glass-card rounded-full pl-2.5 pr-4 py-2 shadow-soft flex items-center gap-3 border border-blush-300/80">
+      <button id="musicToggleBtn" type="button" aria-label="Müziği Başlat veya Durdur"
+        class="w-11 h-11 rounded-full bg-gradient-to-br from-blush-500 to-blush-600 text-white flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-transform">
+        <i id="musicPlayIcon" data-lucide="play" class="w-5 h-5 fill-white ml-0.5"></i>
+      </button>
+      <div class="flex flex-col min-w-[105px] max-w-[160px]">
+        <span id="musicTitle" class="text-xs font-bold text-roseink truncate">Bizim Şarkımız</span>
+        <span id="musicStatus" class="text-[11px] text-rosemuted truncate">Dinlemek için dokun</span>
+      </div>
+      <div id="musicEq" class="flex items-end gap-0.5 h-5 px-1">
+        <span class="eq-bar eq-bar-1 h-1.5"></span>
+        <span class="eq-bar eq-bar-2 h-2.5"></span>
+        <span class="eq-bar eq-bar-3 h-1.5"></span>
+      </div>
+    </div>
+    <audio id="bgAudio" preload="auto" loop playsinline></audio>
+  </div>
+
+  <main class="relative z-10">
+
+    <!-- 1. AÇILIŞ EKRANI (HERO) -->
+    <section id="acilis" class="min-h-screen flex flex-col items-center justify-center text-center px-5 pt-24 pb-16 relative">
+      <div class="max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-300 text-blush-700 text-xs sm:text-sm font-semibold shadow-sm mb-6">
+          <i data-lucide="sparkles" class="w-4 h-4 text-blush-500"></i>
+          <span>29 Aralık 2026 · Yalnızca Sana Özel</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-roseink leading-tight tracking-tight mb-5">
+          İyi ki varsın, <span class="text-blush-600 italic font-semibold">Yavrum.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-rosemuted leading-relaxed max-w-xl mx-auto mb-10">
+          Seninle geçen her an, kalbimin en güzel köşesinde saklı. Yeni yaşını kutlarken sana olan sevgimi küçük bir dijital hatıraya sığdırmak istedim.
+        </p>
+
+        <button id="heroStartBtn" type="button"
+          class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-blush-500 via-pink-500 to-blush-600 text-white font-semibold text-base sm:text-lg shadow-soft hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+          <span>Senin için küçük bir sürprizim var</span>
+          <i data-lucide="heart" class="w-5 h-5 fill-white/90 group-hover:scale-125 transition-transform"></i>
+        </button>
+
+        <p class="mt-4 text-xs text-rosemuted/80 flex items-center justify-center gap-1.5">
+          <i data-lucide="music" class="w-3.5 h-3.5 text-blush-500"></i>
+          <span>Butona dokunduğunda müziğimiz de başlayacak</span>
+        </p>
+      </div>
+
+      <a href="#mektup" aria-label="Aşağı Kaydır"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-blush-500 hover:text-blush-600 animate-bounce p-2">
+        <i data-lucide="chevron-down" class="w-7 h-7"></i>
+      </a>
+    </section>
+
+    <!-- 2. AŞK MEKTUBU BÖLÜMÜ -->
+    <section id="mektup" class="py-20 sm:py-28 px-4 sm:px-6 reveal">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="text-xs uppercase tracking-[0.2em] text-blush-600 font-bold">Kalbimden Satırlar</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-roseink mt-2 mb-4">Sana Bir Mektubum Var</h2>
+        <p class="text-sm sm:text-base text-rosemuted max-w-md mx-auto mb-12">
+          Zarfın üzerindeki mühre dokun, senin için yazdığım satırlar açılsın.
+        </p>
+
+        <!-- Zarf ve Mektup Alanı -->
+        <div class="envelope-wrapper max-w-xl mx-auto">
+          <!-- Kapalı Zarf -->
+          <div id="envelopeBox" class="relative mx-auto w-full max-w-md cursor-pointer select-none transition-all duration-500">
+            <div class="relative bg-gradient-to-br from-blush-200 to-blush-300 rounded-2xl shadow-soft border border-blush-300 p-8 sm:p-10 overflow-hidden min-h-[250px] flex flex-col items-center justify-center">
+              <!-- Zarf Kapağı Üçgeni -->
+              <div class="envelope-flap absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-blush-100 to-blush-200 border-b border-blush-300/80 shadow-sm z-20"
+                   style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+              <!-- Kalp Mührü -->
+              <div id="waxSeal" class="relative z-30 w-16 h-16 rounded-full bg-gradient-to-br from-blush-600 to-blush-700 text-white shadow-lg flex items-center justify-center border-4 border-blush-100 hover:scale-110 transition-transform mt-6">
+                <i data-lucide="heart" class="w-7 h-7 fill-white"></i>
+              </div>
+
+              <p class="relative z-30 mt-5 font-hand text-2xl sm:text-3xl text-roseink font-semibold">
+                Sevgili Yavrum'a...
+              </p>
+              <span class="relative z-30 mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-blush-700 bg-white/80 px-3.5 py-1.5 rounded-full shadow-sm">
+                <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
+                Mektubu Açmak İçin Dokun
+              </span>
+            </div>
+          </div>
+
+          <!-- Açılan Mektup Kağıdı -->
+          <div id="letterCard" class="hidden mt-6 text-left bg-cream-50 rounded-3xl p-7 sm:p-12 shadow-soft border border-blush-200 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-blush-300 via-blush-500 to-blush-300"></div>
+
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-blush-200/80">
+              <span class="font-hand text-2xl sm:text-3xl text-blush-700 font-bold" id="letterSalutation">Canım Yavrum,</span>
+              <span class="text-xs font-semibold text-rosemuted bg-blush-100 px-3 py-1 rounded-full">29 Aralık 2026</span>
+            </div>
+
+            <div id="letterBody" class="font-hand text-xl sm:text-2xl leading-relaxed text-roseink space-y-4 whitespace-pre-line"></div>
+
+            <div class="mt-8 pt-4 border-t border-blush-200/60 flex flex-wrap items-center justify-between gap-3">
+              <p id="letterSignature" class="font-hand text-2xl sm:text-3xl text-blush-700 font-bold">
+                Seni her şeyden çok seven sevgilin ❤️
+              </p>
+
+              <div class="flex items-center gap-2">
+                <button id="editLetterBtn" type="button"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-rosemuted hover:text-blush-600 px-3 py-1.5 rounded-full bg-blush-100/80 hover:bg-blush-200 transition-colors">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <span>Mektubu Düzenle</span>
+                </button>
+                <button id="closeLetterBtn" type="button"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-rosemuted hover:text-blush-600 px-3 py-1.5 rounded-full bg-blush-100/80 hover:bg-blush-200 transition-colors">
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  <span>Zarfı Kapat</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOTOĞRAF GALERİSİ (POLAROİD + LIGHTBOX + HEIC DESTEĞİ) -->
+    <section id="galeri" class="py-20 sm:py-28 px-4 sm:px-6 reveal">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 sm:mb-16">
+          <span class="text-xs uppercase tracking-[0.2em] text-blush-600 font-bold">En Güzel Hatıralar</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-roseink mt-2 mb-4">Bizim Anılarımız</h2>
+          <p class="text-sm sm:text-base text-rosemuted max-w-lg mx-auto">
+            Her karede senin gülüşün, her fotoğrafta bizim hikayemiz var. Büyütmek için fotoğraflara dokunabilirsin.
+          </p>
+        </div>
+
+        <!-- Polaroid Grid -->
+        <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto">
+          <!-- JS ile dinamik olarak doldurulur -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DOĞUM GÜNÜNE GERİ SAYIM (29 ARALIK 2026 UTC+3) -->
+    <section id="geri-sayim" class="py-20 sm:py-28 px-4 sm:px-6 reveal">
+      <div class="max-w-4xl mx-auto">
+        <div class="glass-card rounded-[2rem] p-7 sm:p-12 shadow-soft text-center relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-blush-300/30 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-blush-400/20 blur-2xl pointer-events-none"></div>
+
+          <span class="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-blush-600 font-bold">
+            <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            29 Aralık 2026 · Türkiye Saati (UTC+3)
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-roseink mt-3 mb-3">Senin Gününe Kalan Zaman</h2>
+          <p id="countdownSubtitle" class="text-sm sm:text-base text-rosemuted max-w-md mx-auto mb-9">
+            Dünyanın en güzel gününe kavuşmamıza kalan her saniyeyi seninle sayıyorum, Yavrum.
+          </p>
+
+          <!-- Sayaç Kutuları -->
+          <div id="countdownGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+            <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-blush-200">
+              <div id="cdDays" class="font-serif text-4xl sm:text-5xl font-bold text-blush-600 tabular-nums">00</div>
+              <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-rosemuted mt-1">Gün</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-blush-200">
+              <div id="cdHours" class="font-serif text-4xl sm:text-5xl font-bold text-blush-600 tabular-nums">00</div>
+              <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-rosemuted mt-1">Saat</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-blush-200">
+              <div id="cdMinutes" class="font-serif text-4xl sm:text-5xl font-bold text-blush-600 tabular-nums">00</div>
+              <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-rosemuted mt-1">Dakika</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-blush-200">
+              <div id="cdSeconds" class="font-serif text-4xl sm:text-5xl font-bold text-blush-600 tabular-nums">00</div>
+              <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-rosemuted mt-1">Saniye</div>
+            </div>
+          </div>
+
+          <!-- Doğum Günü Geldiğinde Gösterilecek Özel Mesaj -->
+          <div id="birthdayArrivedBanner" class="hidden py-6 px-4 rounded-2xl bg-gradient-to-r from-blush-100 via-white to-blush-100 border border-blush-300 shadow-sm">
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-blush-600 mb-2">
+              Bugün Senin Günün, Yavrum! 🎉🎂
+            </p>
+            <p class="text-base sm:text-lg text-roseink">
+              29 Aralık geldi ve sen benim hayatıma doğduğun her gün için iyi ki varsın!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOĞUM GÜNÜ SÜRPRİZİ (PASTA, MUMLAR, KONFETİ) -->
+    <section id="surpriz" class="py-20 sm:py-32 px-4 sm:px-6 reveal">
+      <div class="max-w-4xl mx-auto">
+        <div class="relative rounded-[2.5rem] p-8 sm:p-14 text-center shadow-glow border-2 border-blush-300/90 bg-gradient-to-b from-white via-blush-100/90 to-blush-200/70 overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-blush-700 text-xs font-bold uppercase tracking-wider shadow-sm mb-6 border border-blush-200">
+            <i data-lucide="party-popper" class="w-4 h-4 text-blush-500"></i>
+            <span>Özel Doğum Günü Alanı</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-6xl font-bold text-roseink mb-4">
+            İyi ki doğdun, <span class="text-blush-600 italic">Yavrum!</span>
+          </h2>
+
+          <p class="text-sm sm:text-base text-rosemuted max-w-lg mx-auto mb-8">
+            Dileğini tut, mumlara dokunarak üfle ve aşağıdaki sürpriz butonuna bas!
+          </p>
+
+          <!-- İnteraktif Pastalı & Mumlu SVG -->
+          <div id="cakeContainer" class="relative inline-block cursor-pointer select-none mb-8 group" title="Mumları üflemek için dokun">
+            <svg width="240" height="220" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto drop-shadow-md">
+              <ellipse cx="120" cy="196" rx="96" ry="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="3"/>
+              <rect x="44" y="138" width="152" height="54" rx="14" fill="#fbcfe8"/>
+              <path d="M44 152 Q63 166 82 152 Q101 138 120 152 Q139 166 158 152 Q177 138 196 152 L196 138 Q196 130 186 130 L54 130 Q44 130 44 138 Z" fill="#fffaf5"/>
+              <rect x="64" y="92" width="112" height="44" rx="12" fill="#f9a8d4"/>
+              <path d="M64 104 Q82 116 100 104 Q118 92 136 104 Q154 116 176 104 L176 92 Q176 84 166 84 L74 84 Q64 84 64 92 Z" fill="#ffffff"/>
+              <circle cx="84" cy="172" r="4" fill="#db2777" opacity="0.6"/>
+              <circle cx="120" cy="175" r="5" fill="#db2777" opacity="0.75"/>
+              <circle cx="156" cy="172" r="4" fill="#db2777" opacity="0.6"/>
+
+              <!-- Mum 1 -->
+              <rect x="86" y="54" width="10" height="32" rx="4" fill="#fffaf3" stroke="#f472b6" stroke-width="2"/>
+              <path class="candle-flame" d="M91 32 C96 40 97 48 91 51 C85 48 86 40 91 32 Z" fill="#fbbf24"/>
+              <path class="candle-flame" d="M91 38 C93 43 94 47 91 49 C88 47 89 43 91 38 Z" fill="#fef08a"/>
+
+              <!-- Mum 2 (Orta) -->
+              <rect x="115" y="46" width="10" height="40" rx="4" fill="#fffaf3" stroke="#db2777" stroke-width="2"/>
+              <path class="candle-flame" d="M120 22 C125 31 126 39 120 43 C114 39 115 31 120 22 Z" fill="#fbbf24"/>
+              <path class="candle-flame" d="M120 29 C122 34 123 39 120 41 C117 39 118 34 120 29 Z" fill="#fef08a"/>
+
+              <!-- Mum 3 -->
+              <rect x="144" y="54" width="10" height="32" rx="4" fill="#fffaf3" stroke="#f472b6" stroke-width="2"/>
+              <path class="candle-flame" d="M149 32 C154 40 155 48 149 51 C143 48 144 40 149 32 Z" fill="#fbbf24"/>
+              <path class="candle-flame" d="M149 38 C151 43 152 47 149 49 C146 47 147 43 149 38 Z" fill="#fef08a"/>
+            </svg>
+            <span id="candleHint" class="block text-xs font-semibold text-blush-700 mt-1">
+              Mumları üflemek için pastaya dokun ✨
+            </span>
+          </div>
+
+          <!-- Sürpriz Butonu -->
+          <div>
+            <button id="surpriseBtn" type="button"
+              class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-blush-600 to-pink-500 text-white font-bold text-base sm:text-lg shadow-soft hover:shadow-glow hover:scale-105 active:scale-95 transition-all duration-300">
+              <i data-lucide="gift" class="w-5 h-5"></i>
+              <span>Sürprizi Aç!</span>
+            </button>
+          </div>
+
+          <!-- Sürpriz Mesaj Kutusu (Butona basınca açılır) -->
+          <div id="surpriseMessageBox" class="hidden mt-8 max-w-xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-soft border border-blush-300 text-center transition-all duration-500">
+            <p class="font-hand text-3xl text-blush-600 font-bold mb-3">Canım Sevgilim,</p>
+            <p class="text-roseink text-base sm:text-lg leading-relaxed">
+              Hayatıma girdiğin günden beri her günüm daha anlamlı, her gülüşüm daha gerçek. Yeni yaşında tüm hayallerinin gerçekleşmesini, yüzündeki o güzel tebessümün hiç solmamasını diliyorum. Nice mutlu, huzurlu ve hep el ele geçireceğimiz yıllara, Yavrum!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-10 text-center text-xs sm:text-sm text-rosemuted px-4">
+      <p class="font-hand text-xl text-blush-700 mb-1">Sonsuz sevgiyle hazırlandı ❤️</p>
+      <p>29 Aralık 2026 · Yavrum için özel dijital hediye</p>
+    </footer>
+
+  </main>
+
+  <!-- FOTOĞRAF BÜYÜTME PENCERESİ (LIGHTBOX) -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-roseink/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <button id="lightboxClose" type="button" aria-label="Kapat"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <button id="lightboxPrev" type="button" aria-label="Önceki Fotoğraf"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-2xl w-full bg-white p-3 sm:p-5 rounded-2xl shadow-2xl text-center">
+      <div class="relative rounded-xl overflow-hidden bg-blush-100 max-h-[68vh] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" class="max-h-[68vh] w-auto max-w-full object-contain mx-auto" />
+      </div>
+      <p id="lightboxCaption" class="font-hand text-2xl sm:text-3xl text-roseink mt-4"></p>
+      <p id="lightboxDate" class="text-xs text-rosemuted mt-1"></p>
+    </div>
+
+    <button id="lightboxNext" type="button" aria-label="Sonraki Fotoğraf"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- MEKTUP DÜZENLEME PENCERESİ -->
+  <div id="editLetterModal" class="fixed inset-0 z-50 hidden bg-roseink/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-blush-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-bold text-roseink">Mektubu Özelleştir</h3>
+        <button id="closeEditModal" type="button" class="text-rosemuted hover:text-roseink p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-rosemuted mb-4">
+        Buradan yaptığın değişiklik bu tarayıcıda kaydedilir. Tüm ziyaretçiler için kalıcı değişiklik yapmak istersen <code class="bg-blush-100 px-1.5 py-0.5 rounded text-blush-700">SITE_AYARLARI</code> bölümünü güncelleyebilirsin.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label for="editSalutationInput" class="block text-xs font-bold text-roseink mb-1">Hitap</label>
+          <input id="editSalutationInput" type="text" class="w-full rounded-xl border border-blush-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400" />
+        </div>
+        <div>
+          <label for="editBodyInput" class="block text-xs font-bold text-roseink mb-1">Mektup Metni</label>
+          <textarea id="editBodyInput" rows="6" class="w-full rounded-xl border border-blush-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400"></textarea>
+        </div>
+        <div>
+          <label for="editSignatureInput" class="block text-xs font-bold text-roseink mb-1">İmza</label>
+          <input id="editSignatureInput" type="text" class="w-full rounded-xl border border-blush-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-6 gap-2">
+        <button id="resetLetterBtn" type="button" class="text-xs font-semibold text-rosemuted hover:text-blush-600 px-3 py-2">
+          Varsayılana Dön
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="cancelEditBtn" type="button" class="px-4 py-2 rounded-full text-sm font-semibold text-rosemuted hover:bg-blush-100">
+            Vazgeç
+          </button>
+          <button id="saveLetterBtn" type="button" class="px-5 py-2 rounded-full text-sm font-semibold bg-blush-600 text-white hover:bg-blush-700 shadow-sm">
+            Kaydet
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       KOLAY DÜZENLEME ALANI (FOTOĞRAFLAR, MÜZİK VE MEKTUP BURADAN DEĞİŞTİRİLİR)
+       ======================================================================= -->
+  <script>
+    const SITE_AYARLARI = {
+      // 1. DOĞUM GÜNÜ TARİHİ (Türkiye Saati UTC+3)
+      dogumGunuTarihi: "2026-12-29T00:00:00+03:00",
+
+      // 2. MÜZİK AYARLARI
+      // Kendi şarkını eklemek için music/ klasörüne mp3/m4a koy ve buraya yaz: örn. "music/sarkimiz.mp3"
+      // Boş bırakılırsa veya dosya bulunamazsa romantik piyano melodisi otomatik çalar.
+      muzikDosyasi: "",
+      muzikAdi: "Bizim Şarkımız",
+
+      // 3. AŞK MEKTUBU METNİ (Burayı dilediğin gibi değiştirebilirsin)
+      mektup: {
+        hitap: "Canım Yavrum,",
+        metin: `Seninle tanıştığım günden beri hayatın bütün renkleri daha sıcak, bütün şarkıları daha anlamlı oldu.
+
+Bazen tek bir gülüşünle en yorgun günümü aydınlatıyor, bazen sadece elini tuttuğumda dünyadaki bütün telaşları unutturuyorsun. İyi ki varsın, iyi ki benimlesin.
+
+29 Aralık senin doğduğun gün ama benim için aynı zamanda kalbimin en güzel şansının dünyaya geldiği gün. Yeni yaşında da her zaman yanında, elini hiç bırakmadan yürümek istiyorum.`,
+        imza: "Seni çok seven sevgilin ❤️"
+      },
+
+      // 4. FOTOĞRAF GALERİSİ
+      // GitHub'a yüklerken photos/ klasörüne kendi .jpg, .png veya iPhone .heic fotoğraflarını koy
+      // ve aşağıdaki src yollarını örn. "photos/ani1.heic" olarak değiştir.
+      fotograflar: [
+        {
+          src: "photos/foto1.jpg",
+          baslik: "El ele yürüdüğümüz en güzel yollar...",
+          tarih: "Birlikte",
+          egim: "-2deg"
+        },
+        {
+          src: "photos/foto2.jpg",
+          baslik: "Sana her zaman çiçekler kadar güzel bir hayat diliyorum",
+          tarih: "Senin İçin",
+          egim: "2deg"
+        },
+        {
+          src: "photos/foto3.jpg",
+          baslik: "Birlikte içtiğimiz en sıcak kahveler",
+          tarih: "Huzur",
+          egim: "-1.5deg"
+        },
+        {
+          src: "photos/foto4.jpg",
+          baslik: "Aynı gökyüzünün altında, hep yan yana",
+          tarih: "Sonsuza Dek",
+          egim: "1.5deg"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // UYGULAMA MANTIĞI
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      initFloatingHearts();
+      initScrollReveal();
+      initHeroAction();
+      initLetterSection();
+      initGallery();
+      initCountdown();
+      initMusicPlayer();
+      initBirthdaySurprise();
+    });
+
+    // 1. Arka Plan Kalpler & Parıltılar
+    function initFloatingHearts() {
+      const container = document.getElementById("floatingBg");
+      if (!container) return;
+      const symbols = ["♡", "♥", "✿", "✦"];
+      const colors = ["#f9a8d4", "#f472b6", "#fbcfe8", "#e29578"];
+
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("span");
+        el.className = "bg-heart";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96 + 2}%`;
+        el.style.fontSize = `${Math.random() * 14 + 12}px`;
+        el.style.color = colors[i % colors.length];
+        el.style.animationDuration = `${Math.random() * 10 + 12}s`;
+        el.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(el);
+      }
+
+      for (let j = 0; j < 20; j++) {
+        const sp = document.createElement("span");
+        sp.className = "sparkle";
+        sp.style.left = `${Math.random() * 98}%`;
+        sp.style.top = `${Math.random() * 98}%`;
+        sp.style.animationDelay = `${Math.random() * 3.5}s`;
+        container.appendChild(sp);
+      }
+    }
+
+    // 2. Yumuşak Scroll Görünürlük
+    function initScrollReveal() {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      els.forEach((el) => obs.observe(el));
+    }
+
+    // 3. Açılış Butonu (Müzik Başlat + Mektuba Kaydır)
+    function initHeroAction() {
+      const btn = document.getElementById("heroStartBtn");
+      const target = document.getElementById("mektup");
+      if (!btn || !target) return;
+
+      btn.addEventListener("click", () => {
+        if (typeof window.__startMusicIfPaused === "function") {
+          window.__startMusicIfPaused();
+        }
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    // 4. Aşk Mektubu & Düzenleme
+    function initLetterSection() {
+      const envelopeBox = document.getElementById("envelopeBox");
+      const letterCard = document.getElementById("letterCard");
+      const closeBtn = document.getElementById("closeLetterBtn");
+      const editBtn = document.getElementById("editLetterBtn");
+
+      const salEl = document.getElementById("letterSalutation");
+      const bodyEl = document.getElementById("letterBody");
+      const sigEl = document.getElementById("letterSignature");
+
+      const modal = document.getElementById("editLetterModal");
+      const salInput = document.getElementById("editSalutationInput");
+      const bodyInput = document.getElementById("editBodyInput");
+      const sigInput = document.getElementById("editSignatureInput");
+      const saveBtn = document.getElementById("saveLetterBtn");
+      const cancelBtn = document.getElementById("cancelEditBtn");
+      const closeModalBtn = document.getElementById("closeEditModal");
+      const resetBtn = document.getElementById("resetLetterBtn");
+
+      const STORAGE_KEY = "yavrum_love_letter_v1";
+
+      function loadLetterData() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        return { ...SITE_AYARLARI.mektup };
+      }
+
+      function renderLetter(data) {
+        salEl.textContent = data.hitap;
+        bodyEl.textContent = data.metin;
+        sigEl.textContent = data.imza;
+      }
+
+      renderLetter(loadLetterData());
+
+      envelopeBox.addEventListener("click", () => {
+        envelopeBox.classList.add("envelope-open");
+        setTimeout(() => {
+          envelopeBox.classList.add("hidden");
+          letterCard.classList.remove("hidden");
+        }, 480);
+      });
+
+      closeBtn.addEventListener("click", () => {
+        letterCard.classList.add("hidden");
+        envelopeBox.classList.remove("hidden", "envelope-open");
+      });
+
+      function openEditModal() {
+        const current = loadLetterData();
+        salInput.value = current.hitap;
+        bodyInput.value = current.metin;
+        sigInput.value = current.imza;
+        modal.classList.remove("hidden");
+      }
+
+      function closeEditModal() {
+        modal.classList.add("hidden");
+      }
+
+      editBtn.addEventListener("click", openEditModal);
+      cancelBtn.addEventListener("click", closeEditModal);
+      closeModalBtn.addEventListener("click", closeEditModal);
+
+      saveBtn.addEventListener("click", () => {
+        const updated = {
+          hitap: salInput.value.trim() || SITE_AYARLARI.mektup.hitap,
+          metin: bodyInput.value.trim() || SITE_AYARLARI.mektup.metin,
+          imza: sigInput.value.trim() || SITE_AYARLARI.mektup.imza
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        } catch (e) {}
+        renderLetter(updated);
+        closeEditModal();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        renderLetter(SITE_AYARLARI.mektup);
+        closeEditModal();
+      });
+    }
+
+    // 5. Fotoğraf Galerisi (Polaroid + Lightbox + HEIC Dönüştürme)
+    function initGallery() {
+      const grid = document.getElementById("polaroidGrid");
+      const modal = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbCap = document.getElementById("lightboxCaption");
+      const lbDate = document.getElementById("lightboxDate");
+      const lbClose = document.getElementById("lightboxClose");
+      const lbPrev = document.getElementById("lightboxPrev");
+      const lbNext = document.getElementById("lightboxNext");
+
+      const photos = SITE_AYARLARI.fotograflar || [];
+      const resolvedUrls = new Array(photos.length).fill("");
+      let currentIndex = 0;
+
+      async function resolvePhotoSrc(src) {
+        if (/\.hei[cf](\?.*)?$/i.test(src) && typeof window.heic2any === "function") {
+          const resp = await fetch(src);
+          const blob = await resp.blob();
+          const converted = await window.heic2any({
+            blob,
+            toType: "image/jpeg",
+            quality: 0.9
+          });
+          const resultBlob = Array.isArray(converted) ? converted[0] : converted;
+          return URL.createObjectURL(resultBlob);
+        }
+        return src;
+      }
+
+      photos.forEach((item, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "polaroid-card group bg-white p-3.5 sm:p-4 pb-6 rounded-2xl shadow-polaroid text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-blush-400";
+        card.style.transform = `rotate(${item.egim || "0deg"})`;
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "relative aspect-square w-full overflow-hidden rounded-xl bg-blush-100 flex items-center justify-center";
+
+        const loader = document.createElement("span");
+        loader.className = "text-xs text-rosemuted font-semibold animate-pulse";
+        loader.textContent = "Yükleniyor...";
+        imgWrap.appendChild(loader);
+
+        const img = document.createElement("img");
+        img.alt = item.baslik || "Anımız";
+        img.loading = "lazy";
+        img.className = "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-0";
+
+        resolvePhotoSrc(item.src)
+          .then((finalUrl) => {
+            resolvedUrls[idx] = finalUrl;
+            img.src = finalUrl;
+            img.onload = () => {
+              loader.remove();
+              img.classList.remove("opacity-0");
+            };
+            img.onerror = () => {
+              loader.textContent = "Fotoğraf bulunamadı";
+            };
+          })
+          .catch(() => {
+            resolvedUrls[idx] = item.src;
+            img.src = item.src;
+            loader.remove();
+            img.classList.remove("opacity-0");
+          });
+
+        imgWrap.appendChild(img);
+
+        const captionWrap = document.createElement("div");
+        captionWrap.className = "mt-4 px-1 flex items-baseline justify-between gap-2";
+
+        const caption = document.createElement("p");
+        caption.className = "font-hand text-2xl text-roseink leading-snug";
+        caption.textContent = item.baslik;
+
+        const dateTag = document.createElement("span");
+        dateTag.className = "text-[11px] font-semibold text-blush-600 shrink-0";
+        dateTag.textContent = item.tarih || "";
+
+        captionWrap.appendChild(caption);
+        captionWrap.appendChild(dateTag);
+
+        card.appendChild(imgWrap);
+        card.appendChild(captionWrap);
+
+        card.addEventListener("click", () => openLightbox(idx));
+        grid.appendChild(card);
+      });
+
+      function openLightbox(idx) {
+        currentIndex = idx;
+        updateLightbox();
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        modal.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      function updateLightbox() {
+        const item = photos[currentIndex];
+        lbImg.src = resolvedUrls[currentIndex] || item.src;
+        lbImg.alt = item.baslik;
+        lbCap.textContent = item.baslik;
+        lbDate.textContent = item.tarih || "";
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeLightbox();
+      });
+
+      lbPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+        updateLightbox();
+      });
+
+      lbNext.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % photos.length;
+        updateLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (modal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+          currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+          updateLightbox();
+        }
+        if (e.key === "ArrowRight") {
+          currentIndex = (currentIndex + 1) % photos.length;
+          updateLightbox();
+        }
+      });
+    }
+
+    // 6. Doğum Gününe Geri Sayım (29 Aralık 2026 UTC+3)
+    function initCountdown() {
+      const targetTime = new Date(SITE_AYARLARI.dogumGunuTarihi).getTime();
+      const daysEl = document.getElementById("cdDays");
+      const hoursEl = document.getElementById("cdHours");
+      const minsEl = document.getElementById("cdMinutes");
+      const secsEl = document.getElementById("cdSeconds");
+      const gridEl = document.getElementById("countdownGrid");
+      const bannerEl = document.getElementById("birthdayArrivedBanner");
+      const subtitleEl = document.getElementById("countdownSubtitle");
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function tick() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          gridEl.classList.add("hidden");
+          subtitleEl.classList.add("hidden");
+          bannerEl.classList.remove("hidden");
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minsEl.textContent = pad(minutes);
+        secsEl.textContent = pad(seconds);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // 7. Müzik Çalar (MP3/M4A + Web Audio API Romantik Melodi Fallback)
+    function initMusicPlayer() {
+      const audioEl = document.getElementById("bgAudio");
+      const toggleBtn = document.getElementById("musicToggleBtn");
+      const playIcon = document.getElementById("musicPlayIcon");
+      const titleEl = document.getElementById("musicTitle");
+      const statusEl = document.getElementById("musicStatus");
+      const widgetEl = document.getElementById("musicPlayerWidget");
+
+      titleEl.textContent = SITE_AYARLARI.muzikAdi || "Bizim Şarkımız";
+
+      let isPlaying = false;
+      let useCustomAudio = Boolean(SITE_AYARLARI.muzikDosyasi && SITE_AYARLARI.muzikDosyasi.trim());
+      if (useCustomAudio) {
+        audioEl.src = SITE_AYARLARI.muzikDosyasi.trim();
+      }
+
+      // Web Audio API Romantik Müzik Kutusu (Özel dosya yoksa çalar)
+      let audioCtx = null;
+      let synthTimer = null;
+      let noteStep = 0;
+      const melody = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 698.46, 880.00, 698.46,
+        523.25, 659.25, 783.99, 1046.50,
+        987.77, 783.99, 659.25, 587.33
+      ];
+
+      function playSoftNote(freq) {
+        if (!audioCtx || audioCtx.state !== "running") return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.2);
+      }
+
+      function startSynth() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (synthTimer) clearInterval(synthTimer);
+        playSoftNote(melody[noteStep % melody.length]);
+        noteStep++;
+        synthTimer = setInterval(() => {
+          playSoftNote(melody[noteStep % melody.length]);
+          noteStep++;
+        }, 650);
+      }
+
+      function stopSynth() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+      }
+
+      function updateUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          widgetEl.classList.add("is-playing");
+          statusEl.textContent = "Çalıyor...";
+          playIcon.setAttribute("data-lucide", "pause");
+        } else {
+          widgetEl.classList.remove("is-playing");
+          statusEl.textContent = "Duraklatıldı";
+          playIcon.setAttribute("data-lucide", "play");
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function startMusic() {
+        if (useCustomAudio) {
+          try {
+            await audioEl.play();
+            updateUI(true);
+            return;
+          } catch (err) {
+            useCustomAudio = false;
+          }
+        }
+        startSynth();
+        updateUI(true);
+      }
+
+      function pauseMusic() {
+        if (useCustomAudio) {
+          audioEl.pause();
+        } else {
+          stopSynth();
+        }
+        updateUI(false);
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        if (isPlaying) {
+          pauseMusic();
+        } else {
+          startMusic();
+        }
+      });
+
+      window.__startMusicIfPaused = () => {
+        if (!isPlaying) startMusic();
+      };
+    }
+
+    // 8. Doğum Günü Sürprizi (Mum Üfleme + Konfeti + Kalpler)
+    function initBirthdaySurprise() {
+      const cake = document.getElementById("cakeContainer");
+      const candleHint = document.getElementById("candleHint");
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const msgBox = document.getElementById("surpriseMessageBox");
+
+      let blown = false;
+
+      function launchRomanticConfetti() {
+        if (typeof window.confetti !== "function") return;
+        const colors = ["#f472b6", "#db2777", "#fbcfe8", "#fde68a", "#ffffff"];
+        window.confetti({
+          particleCount: 90,
+          spread: 75,
+          origin: { y: 0.65 },
+          colors
+        });
+        setTimeout(() => {
+          window.confetti({
+            particleCount: 55,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+            colors
+          });
+          window.confetti({
+            particleCount: 55,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors
+          });
+        }, 250);
+      }
+
+      cake.addEventListener("click", () => {
+        blown = !blown;
+        if (blown) {
+          cake.classList.add("candle-blown");
+          candleHint.textContent = "Dileğin kabul olsun, Yavrum! Tekrar yakmak için dokun ✨";
+          launchRomanticConfetti();
+        } else {
+          cake.classList.remove("candle-blown");
+          candleHint.textContent = "Mumları üflemek için pastaya dokun ✨";
+        }
+      });
+
+      surpriseBtn.addEventListener("click", () => {
+        msgBox.classList.remove("hidden");
+        launchRomanticConfetti();
+        if (typeof window.__startMusicIfPaused === "function") {
+          window.__startMusicIfPaused();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

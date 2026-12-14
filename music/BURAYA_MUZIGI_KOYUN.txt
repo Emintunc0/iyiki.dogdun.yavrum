@@ -1,0 +1,4 @@
+Kendi seçtiğiniz şarkıyı (.mp3 veya .m4a) bu klasöre "sarkimiz.mp3" adıyla koyun.
+Ardından index.html dosyasındaki SITE_AYARLARI içinde:
+  muzikDosyasi: "music/sarkimiz.mp3",
+satırını güncelleyin.
